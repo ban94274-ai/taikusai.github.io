@@ -4,10 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sports Festival Supporter - 最高の体験をあなたに</title>
-  <link rel="stylesheet" href="index.css">
+  <!-- Google Fonts（二つ目のプログラムから統合） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 
 
-  <!-- PWA化に必要なマニフェストファイルへの参照（PWA化する場合に利用） -->
+
+
+  <!-- PWA化に必要なマニフェストファイルへの参照 -->
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#4A90E2">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -15,10 +21,28 @@
 <body>
 
 
-  <!-- ヘッダー -->
+
+
+  <!-- ヘッダー（ハンバーガーメニュー統合） -->
   <header class="header">
     <div class="container header-container">
       <a href="#" class="logo">Sports Festival Supporter</a>
+
+
+
+
+      <!-- 開閉スイッチ（画面には見えない） -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+     
+      <!-- 右上に表示される三本線ボタン -->
+      <label for="menu-toggle" class="hamburger-btn">
+        <span></span>
+      </label>
+
+
+
+
+      <!-- ナビゲーションメニュー -->
       <nav class="nav">
         <a href="#features">特徴</a>
         <a href="#app-functions">機能</a>
@@ -26,6 +50,8 @@
       </nav>
     </div>
   </header>
+
+
 
 
   <!-- ヒーローセクション -->
@@ -36,14 +62,15 @@
         <h1>体育祭全ての体験を、<br>もっとスマートに。</h1>
         <p>スコア確認や進行状況の確認、落とし物連絡までを劇的に効率化する、体育祭専用サポートアプリです。</p>
       </div>
-     <!-- クラス名は元の hero-image に戻し、中に img タグを入れます -->
-     <div class="hero-image">
-      <div class="mockup">
-        <img src="IMG_2361.jpg" alt="アプリ画面イメージ">
+      <div class="hero-image">
+        <div class="mockup">
+          <img src="IMG_2361.jpg" alt="アプリ画面イメージ">
+        </div>
       </div>
     </div>
-    </div>
   </section>
+
+
 
 
   <!-- 特徴セクション -->
@@ -53,25 +80,33 @@
       <div class="feature-grid">
 
 
+
+
         <div class="feature-card">
-          <div class="icon">⚡</div>
-          <h3>圧倒的なスピード</h3>
+          <div class="icon">😎</div>
+          <h3>圧倒的な使いやすさ</h3>
           <p>起動から操作まで直感的に行え、無駄な待ち時間をカットします。</p>
         </div>
+
+
 
 
         <div class="feature-card">
           <div class="icon">🔒</div>
           <h3>安全なデータ保存</h3>
-          <p>強固な暗号化技術により、あなたのデータは安全に保護されます。</p>
+          <p>強固なセキュリティーにより、あなたのデータは安全に保護されます。</p>
         </div>
+
+
 
 
         <div class="feature-card">
-          <div class="icon">☁️</div>
-          <h3>リアルタイム同期</h3>
-          <p>スマホ、タブレット、PCなど複数の端末でスムーズに同期します。</p>
+          <div class="icon">🤝</div>
+          <h3>スムーズな接続</h3>
+          <p>スマホ、タブレット、PCなど複数の端末でリアルタイムにスムーズ同期します。</p>
         </div>
+
+
 
 
       </div>
@@ -79,63 +114,104 @@
   </section>
 
 
-  <!-- アプリの機能セクション（IDを修正） -->
+
+
+  <!-- アプリの機能セクション（＋ボタン詳細ポップアップ機能付き） -->
   <section id="app-functions" class="features app-functions">
     <div class="container">
       <h2 class="section-title">アプリの機能</h2>
-      <div class="feature-grid">
+      <div class="app-function-grid">
 
 
-        <div class="feature-card">
-          <h3>1st. 暫定点数</h3>
-          <p>組ごとに今までの競技の合計点数を表示します。</p>
+
+
+        <!-- 参加者 -->
+        <div class="feature-card function-card">
+          <h3>参加者管理</h3>
+          <p>何の競技にどのくらいの人数が出場するか、各クラスの出場選手を一覧で確認できます。</p>
+          <div class="plus-button">
+            <span class="plus-icon">＋</span>
+            <div class="card-detail">
+              <h4>参加者管理の詳細</h4>
+              <p>管理者は出場選手を追加し、管理することができます。<br>
+                閲覧者は管理された参加者を確認することができます。</p>
+              <img src="スクリーンショット 2026-11-26 133553.png" alt="参加者管理画面イメージ" class="detail-img">
+            </div>
+          </div>
         </div>
 
 
-        <div class="feature-card">
-          <h3>2nd. 参加選手一覧</h3>
-          <p>何の競技にどのくらいの人数が出場するか、学年ごとに何組の生徒が何人どの競技に出場するのか可視化しています。</p>
+
+
+        <!-- 時間割 -->
+        <div class="feature-card function-card">
+          <h3>時間割管理</h3>
+          <p>当日の競技タイムスケジュールをいつでもリアルタイムでスムーズに確認できます。</p>
+          <div class="plus-button">
+            <span class="plus-icon">＋</span>
+            <div class="card-detail">
+              <h4>時間割管理の詳細</h4>
+              <p>管理者は競技や開始時間などのスケジュールを入力できます。<br>
+                閲覧者は管理者が入力したスケジュールを確認することができます。</p>
+              <img src="スクリーンショット 2026-11-26 133532.png" alt="時間割管理画面イメージ" class="detail-img">
+            </div>
+          </div>
         </div>
 
 
-        <div class="feature-card">
-          <h3>3rd. 時間割・スケジュール</h3>
-          <p>当日のタイムスケジュールをいつでもスムーズに確認できます。</p>
+
+
+        <!-- 点数 -->
+        <div class="feature-card function-card">
+          <h3>点数管理</h3>
+          <p>組ごとの合計点数や各競技の最新順位・結果をリアルタイムで集計・掲載します。</p>
+          <div class="plus-button">
+            <span class="plus-icon">＋</span>
+            <div class="card-detail">
+              <h4>点数管理の詳細</h4>
+              <p>管理者は獲得点数を入力し、チーム順位を管理することができます。<br>
+                閲覧者はリアルタイムでチームの得点や順位を確認することができます。</p>
+              <img src="スクリーンショット 2026-11-26 133500.png" alt="点数管理イメージ" class="detail-img">
+            </div>
+          </div>
         </div>
 
 
-        <div class="feature-card">
-          <h3>4th. 落とし物の連絡</h3>
-          <p>会場内での落とし物情報をすばやく共有・確認できます。</p>
+
+
+        <!-- 落とし物 -->
+        <div class="feature-card function-card">
+          <h3>落とし物管理</h3>
+          <p>会場内の拾得物情報を写真付きですばやく共有・確認できます。</p>
+          <div class="plus-button">
+            <span class="plus-icon">＋</span>
+            <div class="card-detail">
+              <h4>落とし物管理の詳細</h4>
+              <p>管理者は落とし物の写真や詳細を入力して、表示することができます。<br>
+                閲覧者はサイトに表示された落とし物を確認することができます。</p>
+              <img src="スクリーンショット 2026-11-26 133608.png" alt="落とし物管理イメージ" class="detail-img">
+            </div>
+          </div>
         </div>
 
 
-        <div class="feature-card">
-          <h3>5th. 競技ごとの順位</h3>
-          <p>各競技の最新順位や結果をリアルタイムで掲載します。</p>
-        </div>
 
 
-        <div class="feature-card">
-          <h3>6th. 体育祭インフォメーション</h3>
-          <p>全体へのお知らせや緊急の注意事項などを一括で配信します。</p>
-        </div>
       </div>
     </div>
   </section>
 
 
+
+
   <!-- ダウンロードセクション -->
- <!-- ダウンロードセクション -->
- <section id="download" class="cta">
+  <section id="download" class="cta">
     <div class="container">
       <h2>今すぐ無料で始めましょう</h2>
       <p>以下のリンクからアプリ（ファイル）を直接ダウンロードできます。</p>
       <p>※ダウンロードする際、Googleアカウントにログインしてください。</p>
      
       <div class="cta-buttons" style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; margin-top: 20px;">
-       
-        <!-- 例1: GitHub Releases や自前サーバーの直リンクを使う場合 -->
         <a href="https://kizuna-sports-hub.base44.app" class="btn btn-primary" download>
           アプリをダウンロード
         </a>
@@ -144,12 +220,16 @@
   </section>
 
 
+
+
   <!-- フッター -->
   <footer class="footer">
     <div class="container">
       <p>&copy; 2026 Sports Festival Supporter. All Rights Reserved.</p>
     </div>
   </footer>
+
+
 
 
 </body>
