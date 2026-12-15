@@ -1,245 +1,506 @@
 /* 全体設定 */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
- 
-  body {
-    font-family: "Helvetica Neue", Arial, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", メイリオ, Meiryo, sans-serif;
-    color: #333;
-    line-height: 1.6;
-    background-color: #f9fbfd;
-  }
- 
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
- 
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
- 
-  /* ボタン共通スタイル */
-  .btn {
-    display: inline-block;
-    padding: 12px 28px;
-    border-radius: 30px;
-    font-weight: bold;
-    transition: opacity 0.3s ease;
-  }
- 
-  .btn:hover {
-    opacity: 0.8;
-  }
- 
-  .btn-primary {
-    background-color: #0066ff;
-    color: #fff;
-  }
- 
-  .btn-secondary {
-    background-color: #333;
-    color: #fff;
-  }
- 
-  .btn-small {
-    padding: 8px 16px;
-    background-color: #0066ff;
-    color: #fff;
-    font-size: 0.9rem;
-  }
- 
-  /* ヘッダー */
-  .header {
-    background-color: #fff;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
- 
-  .header-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 70px;
-  }
- 
-  .logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: #0066ff;
-  }
- 
-  .nav a {
-    margin-left: 20px;
-  }
- 
- 
-   /* ヒーローセクション */
-  .hero {
-    padding: 80px 0;
-    /* 黒の半透明フィルター ＋ 背景画像 */
-    background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url("IMG_2272.jpg");
-    background-size: cover;
-    background-position: center;
-    color: #333;
-  }
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 
+body {
+  /* 英語はPoppins、日本語はNoto Sans JPを優先して表示 */
+  font-family: "Poppins", "Noto Sans JP", "Helvetica Neue", Arial, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", メイリオ, Meiryo, sans-serif;
+  color: #333;
+  line-height: 1.6;
+  background-color: #f9fbfd;
+}
 
 
-  /* 文字を白くしたため、説明文の色も調整 */
-  .hero-text p {
-    font-size: 1.1rem;
-    color: #f0f0f0;
-    margin-bottom: 30px;
-  }
- 
- 
-  .hero-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-  }
- 
-  .hero-text {
-    flex: 1;
-  }
- 
-  .hero-text h1 {
-    font-size: 2.8rem;
-    margin-bottom: 20px;
-    line-height: 1.2;
-  }
- 
-  .hero-text p {
-    font-size: 1.1rem;
-    color: #666;
-    margin-bottom: 30px;
-  }
- 
-  .hero-buttons {
-    display: flex;
-    gap: 15px;
-  }
- 
-  .hero-image {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-  }
- 
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* ボタン共通スタイル */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: opacity 0.3s ease;
+}
+
+
+.btn:hover {
+  opacity: 0.8;
+}
+
+
+.btn-primary {
+  background-color: #0066ff;
+  color: #fff;
+}
+
+
+.btn-secondary {
+  background-color: #333;
+  color: #fff;
+}
+
+
+.btn-small {
+  padding: 8px 16px;
+  background-color: #0066ff;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+
+/* ヘッダー */
+.header {
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 70px;
+}
+
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #0066ff;
+}
+
+
+/* ハンバーガーメニュー（二つ目のプログラムから統合） */
+.menu-toggle {
+  display: none;
+}
+
+
+.hamburger-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  position: relative;
+  z-index: 200;
+}
+
+
+.hamburger-btn span,
+.hamburger-btn span::before,
+.hamburger-btn span::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 3px;
+  background-color: #0066ff;
+  border-radius: 3px;
+  position: absolute;
+  transition: all 0.3s ease;
+}
+
+
+.hamburger-btn span::before {
+  top: -8px;
+}
+
+
+.hamburger-btn span::after {
+  top: 8px;
+}
+
+
+.nav {
+  position: fixed;
+  top: 70px;
+  right: -280px;
+  width: 260px;
+  height: calc(100vh - 70px);
+  background-color: #ffffff;
+  box-shadow: -4px 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  padding: 30px 25px;
+  gap: 20px;
+  transition: right 0.3s ease;
+  z-index: 150;
+}
+
+
+.nav a {
+  margin-left: 0;
+  font-size: 1.1rem;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+
+.nav a.btn-small {
+  border-bottom: none;
+  text-align: center;
+  margin-top: 10px;
+}
+
+
+.menu-toggle:checked ~ .nav {
+  right: 0;
+}
+
+
+.menu-toggle:checked ~ .hamburger-btn span {
+  background-color: transparent;
+}
+
+
+.menu-toggle:checked ~ .hamburger-btn span::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+
+.menu-toggle:checked ~ .hamburger-btn span::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+
+/* ヒーローセクション */
+.hero {
+  padding: 80px 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), url("IMG_2272.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #333;
+}
+
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+
+.hero-text {
+  flex: 1;
+}
+
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+
+.hero-text p {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+
 /* スマホモックアップ風枠 */
 .mockup {
-  width: 240px;       /* 横幅を少しスリムに */
-  height: 419px;      /* 高さを固定して縦長（スマホ比率）にする */
-  background-color: #fbf9f7; /* アプリ画面の背景色に合わせる */
+  width: 240px;
+  height: 419px;
+  background-color: #fbf9f7;
   border: 8px solid #333;
   border-radius: 36px;
   overflow: hidden;
-  box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1);
   display: flex;
-  align-items: center; /* 画像を上下の中央に配置 */
+  align-items: center;
 }
 
 
 .mockup img {
   width: 100%;
-  height: auto;       /* 左右は切らずにそのまま表示 */
+  height: auto;
   display: block;
 }
- 
-  /* 特徴セクション */
-  .features {
-    background-color: #fff;
-    padding: 80px 0;
-  }
- 
-  .section-title {
+
+
+/* 特徴セクション */
+.features {
+  background-color: #fff;
+  padding: 80px 0;
+}
+
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 50px;
+}
+
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+
+.feature-card {
+  padding: 30px;
+  border-radius: 12px;
+  background-color: #f9fbfd;
+  text-align: center;
+}
+
+
+.feature-card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+
+.feature-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+
+.feature-card p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+
+/* アプリの機能セクション（＋ボタン詳細ポップアップ付き） */
+.app-functions {
+  background-color: #f9fbfd;
+}
+
+
+.app-function-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+
+.function-card {
+  position: relative;
+  z-index: 1;
+  background-color: #fff;
+  padding: 45px 35px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.06);
+  border: 1px solid #eef2f7;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.function-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 102, 255, 0.1);
+  z-index: 1000;
+}
+
+
+/* 右下の「＋」ボタンエリア */
+.plus-button {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 34px;
+  height: 34px;
+  background-color: #0066ff;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 3px 8px rgba(0, 102, 255, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+
+.plus-icon {
+  font-size: 1.15rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+
+.plus-button:hover {
+  background-color: #0052cc;
+  transform: scale(1.1);
+  z-index: 9999;
+}
+
+
+/* ＋ボタンにカーソルを乗せた時に表示される詳細ポップアップ */
+.card-detail {
+  position: absolute;
+  bottom: 48px;
+  right: 0;
+  width: 520px;
+  max-width: 85vw;
+  height: auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  border: 2px solid #0066ff;
+  text-align: left;
+  z-index: 9999;
+
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  pointer-events: none;
+}
+
+
+/* 左側の列のポップアップが左画面外に見切れないための調整 */
+.function-card:nth-child(odd) .card-detail {
+  right: auto;
+  left: -60px;
+}
+
+
+/* ＋ボタンホバー時に詳細を表示 */
+.plus-button:hover .card-detail {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+
+.card-detail h4 {
+  font-size: 1.15rem;
+  color: #0066ff;
+  margin-bottom: 8px;
+}
+
+
+.card-detail p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+
+.card-detail .detail-img {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: contain;
+  background-color: #f9fbfd;
+  border-radius: 8px;
+  border: 1px solid #dce4ec;
+}
+
+
+/* CTAセクション */
+.cta {
+  background: linear-gradient(135deg, #0066ff, #00c6ff);
+  color: #fff;
+  text-align: center;
+  padding: 80px 0;
+}
+
+
+.cta h2 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+
+
+.cta p {
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+}
+
+
+.cta .btn-primary {
+  background-color: #fff;
+  color: #0066ff;
+}
+
+
+/* フッター */
+.footer {
+  background-color: #1a1a1a;
+  color: #888;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 0.9rem;
+}
+
+
+/* レスポンシブ対応（スマホ表示） */
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column;
     text-align: center;
+  }
+
+
+  .hero-text h1 {
     font-size: 2rem;
-    margin-bottom: 50px;
   }
- 
-  .feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px;
+
+
+  .hero-buttons {
+    justify-content: center;
+    flex-direction: column;
   }
- 
-  .feature-card {
-    padding: 30px;
-    border-radius: 12px;
-    background-color: #f9fbfd;
-    text-align: center;
+
+
+  .app-function-grid {
+    grid-template-columns: 1fr;
   }
- 
-  .feature-card .icon {
-    font-size: 2.5rem;
-    margin-bottom: 15px;
+
+
+  .function-card:nth-child(odd) .card-detail {
+    left: auto;
+    right: 0;
   }
- 
-  .feature-card h3 {
-    font-size: 1.3rem;
-    margin-bottom: 10px;
-  }
- 
-  .feature-card p {
-    color: #666;
-    font-size: 0.95rem;
-  }
- 
-  /* CTAセクション */
-  .cta {
-    background: linear-gradient(135deg, #0066ff, #00c6ff);
-    color: #fff;
-    text-align: center;
-    padding: 80px 0;
-  }
- 
-  .cta h2 {
-    font-size: 2.2rem;
-    margin-bottom: 15px;
-  }
- 
-  .cta p {
-    margin-bottom: 30px;
-    font-size: 1.1rem;
-  }
- 
-  .cta .btn-primary {
-    background-color: #fff;
-    color: #0066ff;
-  }
- 
-  /* フッター */
-  .footer {
-    background-color: #1a1a1a;
-    color: #888;
-    text-align: center;
-    padding: 20px 0;
-    font-size: 0.9rem;
-  }
- 
-  /* レスポンシブ対応（スマホ表示） */
-  @media (max-width: 768px) {
-    .hero-container {
-      flex-direction: column;
-      text-align: center;
-    }
- 
-    .hero-text h1 {
-      font-size: 2rem;
-    }
- 
-    .hero-buttons {
-      justify-content: center;
-      flex-direction: column;
-    }
-  }
+}
+
+
+
+
